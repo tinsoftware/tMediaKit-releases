@@ -71,8 +71,13 @@ In a narrow window or with large text, less used buttons show only their icon �
 
 1. **Open music.**
 2. **Lyrics:** paste on the left, **one line per sung line**; or **Open lyrics**: `.txt`, `.lrc` (incl. enhanced), `.srt`,
-   `.ass` / `.ssa` (Aegisub, word timing kept), `.ksc` (Kara Title Maker / Sayatoo, experimental), `.kar` / `.mid` (MIDI lyrics –
-   if the MIDI has no audio the app offers to render it with FluidSynth, a one-time ~35 MB download) and UltraStar `.txt`.
+   `.ass` / `.ssa` (Aegisub, word timing kept), `.ksc` (Kara Title Maker / Sayatoo, experimental), `.kar` / `.mid` (MIDI lyrics,
+   RIFF-wrapped files too – if the MIDI has no audio the app offers to render it with FluidSynth, a one-time ~35 MB download),
+   `.kfn` (KaraFun: lyrics with syllable timing, music and background from the package; **encrypted** KFN files are not opened –
+   the app does not break encryption), `.kbp` (Karaoke Builder Studio) and UltraStar `.txt`. Lyrics written in the legacy
+   Vietnamese **TCVN3, VNI or Windows-1258** encodings are detected and converted to Unicode (KaraFun files made from VNI lyrics
+   too), and KAR files that store **one letter per event** are joined back into words. **CD+G / MP3+G** (`.cdg` + same-name audio, or a
+   `.zip`) is pre-rendered graphics with no text lyrics – the app converts it straight to a 1920 × 1080 MP4.
    **Duets:** start a line with `[Male]`, `[Female]` or `[Duet]` (Vietnamese `[Nam]`, `[Nữ]`, `[Song ca]` also work); `[Chung]`
    returns to the normal colour.
 3. **Sync:** **Auto-sync lyrics** (whisper.cpp listens and matches each word), or **Sync with Space** – press Space as each
@@ -124,6 +129,10 @@ In a narrow window or with large text, less used buttons show only their icon �
     | CapCut | `draft_content.json` in the project folder | clips, transitions, upper tracks → overlays, audio, text |
     | Premiere, DaVinci, Vegas | **EDL** (`.edl`) | cuts of the video track |
 
+    Premiere `.prproj` files are a private format that changes between versions – in Premiere select the sequence ›
+    **File › Export › Final Cut Pro XML…** and import the `.xml`. Vegas Pro `.veg` files are an undocumented binary format –
+    in Vegas use **File › Export › Final Cut Pro 7 / DaVinci Resolve (\*.xml)** and import the `.xml`.
+
     Put the source media next to the project file if paths differ. Colour effects, keyframes and masks are not carried over.
     Newer CapCut versions encrypt projects – export XML instead.
 
@@ -134,7 +143,7 @@ tMediaKit-cli --help
 tMediaKit-cli --detect <file> [file…]
 tMediaKit-cli --kar-convert <lyrics> <out.ass|lrc>
 tMediaKit-cli --kar-project <lyrics> <music> <song.tmkk>
-tMediaKit-cli --kar-render <song.tmkk> <out.mp4|mp3|m4a|wav>
+tMediaKit-cli --kar-render <song.tmkk|song.cdg|song.zip> <out.mp4|mp3|m4a|wav>
 tMediaKit-cli --vid-import <project.xml|fcpxml|otio|edl|draft_content.json> <out.tmkv>
 tMediaKit-cli --vid-render <project> <out.mp4|gif|mp3>
 tMediaKit-cli --vid-args <project.tmkv|edl> <out.mp4>
