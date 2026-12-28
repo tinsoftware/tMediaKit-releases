@@ -14,7 +14,8 @@ Mọi xử lý chạy ngay trên máy bạn; video, nhạc, ảnh không đượ
   (`sudo apt install libgtk2.0-0 ffmpeg`), chạy `./tMediaKit`.
 - **Lần đầu dùng** một chế độ cần đọc media, app hỏi tải **ffmpeg** (khoảng 130 MB, một lần). Các chức năng nhận dạng giọng nói
   (tự canh lời karaoke, phụ đề tự động) hỏi tải thêm **whisper.cpp** và mô hình nhận dạng (khoảng 470 MB, một lần).
-- **Mang theo USB:** tạo file trống `portable.txt` cạnh `tMediaKit.exe` → dữ liệu lưu ở thư mục `data\` bên cạnh.
+- **Thư mục dữ liệu:** Dữ liệu (cài đặt, công cụ đã tải, mô hình) lưu ở thư mục `data` cạnh `tMediaKit.exe` nếu thư mục đó ghi được (bản portable – di chuyển cả thư mục là mang theo dữ liệu); cài trong Program Files hoặc thư mục không ghi được thì lưu ở `%APPDATA%\tinsoftware\tMediaKit` (Linux: `~/.config/tinsoftware/tMediaKit`). Máy đã dùng bản cũ vẫn giữ thư mục cũ (`%LOCALAPPDATA%\tMediaKit`), không mất gì. Tạo `portable.txt` cạnh exe để luôn dùng thư mục `data` bên cạnh. Xem thư mục đang dùng: Giới thiệu hoặc `tMediaKit-cli --data-dir`.
+- **Tải công cụ an toàn:** Mọi công cụ app tự tải (ffmpeg, whisper.cpp, mô hình nhận dạng giọng nói, FluidSynth, soundfont) được kiểm tra mã SHA-256 do nơi phát hành công bố; tệp sai mã bị xóa ngay và app báo tải lại. Nguồn không công bố mã (ffmpeg cho macOS từ evermeet.cx) vẫn tải qua HTTPS. Mỗi lần tải ghi vào `tools-download.log` trong thư mục dữ liệu. Tải mô hình bị ngắt thì lần sau tải tiếp; phần dở bị hỏng tự xóa để tải lại từ đầu.
 
 ## 2. Màn hình chính
 
@@ -49,18 +50,21 @@ Cửa sổ hẹp hoặc chữ lớn: nút ít dùng chỉ còn biểu tượng �
 **Cài đặt** gồm các trang:
 - **Chung:** ngôn ngữ, cỡ chữ, ô giới thiệu app ở thanh trạng thái, thư mục dữ liệu, dọn file tạm;
 - **Công cụ:** tình trạng ffmpeg, whisper.cpp, FluidSynth, Demucs;
-- **Ứng dụng liên kết:** mở / cài các app tinsoftware khác (tFolderAudit, tNetKit, tVideoAuto, tCleanKit). App khác gọi
+- **Ứng dụng liên kết:** mở / cài các app tinsoftware khác (tFolderAudit, tNetKit, tVideoAuto, tCleanKit, tDesKit, tCamKit). App khác gọi
   tMediaKit bằng `tMediaKit "<file>"` (tự vào đúng chế độ) hoặc `tMediaKit --mode tvid|tkar|taud|tpix`;
   Khi cài app khác, chọn **thư mục cài** (gợi ý cạnh các app tinsoftware đã có, cài thẳng vào thư mục chọn – không lồng thêm thư
-  mục con). App đã có trên máy có nút **Di chuyển…** để chuyển sang thư mục khác (giữ cấu hình, sửa lối tắt).
+  mục con). App đã có trên máy có nút **Di chuyển…** để chuyển sang thư mục khác (giữ cấu hình, sửa lối tắt). Cuối trang có khối
+  **Trình duyệt – extension tKit tinsoftware** (xem mục 7).
 - **Bản quyền & cập nhật:** kích hoạt Pro (mã TMK-… hoặc mã trọn bộ tKit TKS-…), tự kiểm tra bản mới, dọn bản cũ. Mục **Thư mục cài**
   ghi nơi tMediaKit đang nằm, có **Mở thư mục** và **Di chuyển…**: chép cả thư mục cài (cấu hình, giấy phép, dữ liệu portable) sang
-  chỗ mới, mở lại app ở đó rồi xoá chỗ cũ, tự sửa lối tắt Desktop / Start menu, menu chuột phải và cấu hình trợ lý AI.
+  chỗ mới, mở lại app ở đó rồi xoá chỗ cũ, tự sửa lối tắt Desktop / Start menu, menu chuột phải, cấu hình trợ lý AI và trình duyệt
+  đã kết nối extension tKit.
 - **Trợ lý AI (MCP):** nút **Thêm vào mọi trợ lý AI có trên máy** (xem mục 7).
 - **Menu chuột phải:** bật / tắt menu chuột phải Explorer và từng lệnh trong đó (Windows – xem mục 7).
 
 Mọi hộp thoại đóng bằng phím **Esc**. Việc đang chạy (xuất, nhận dạng giọng nói, tách giọng, tải công cụ) dừng được bằng nút
-**Dừng** ở dòng trạng thái của chế độ.
+**Dừng** ở dòng trạng thái của chế độ – file kết quả làm dở bị xoá, việc hàng loạt dừng ở file đang làm. **F1** mở đúng mục
+hướng dẫn của chế độ đang dùng.
 
 ## 3. tPix – Xem & sửa ảnh
 
@@ -86,7 +90,7 @@ Chỉnh sửa không phá ảnh gốc cho tới khi bạn bấm Lưu đè. **Đ�
 3. **Space** phát / dừng (phát đoạn chọn, hoặc từ con trỏ).
 4. Áp lệnh:
    - Cho đoạn chọn: **Cắt bỏ** (Delete), **Giữ đoạn chọn**, **Im lặng**, **Fade vào / ra**, **Âm lượng…** (±dB).
-   - Cho cả file: **Chuẩn hóa âm lượng** (-16 LUFS – chuẩn YouTube / podcast), **Giảm ồn**, **Tốc độ…** (giữ tông),
+   - Cho cả file: **Chuẩn hóa âm lượng** (chọn nơi đăng – xem dưới), **Giảm ồn**, **Làm sạch giọng nói (AI)**, **Tốc độ…** (giữ tông),
      **Đổi tông…** (± nửa cung, giữ tốc độ), **Đảo ngược**.
    - **Hiệu ứng khác** (có đoạn chọn thì chỉ áp cho đoạn đó, không thì cả file): **Tăng bass**, **Tăng treble**, **Vang**,
      **Phòng hát** (reverb nhẹ), **Nén dải động** (giọng đều hơn), **Lọc giọng nói** (bỏ ù, bỏ rít), **Bỏ giọng ca** (bản stereo);
@@ -95,6 +99,11 @@ Chỉnh sửa không phá ảnh gốc cho tới khi bạn bấm Lưu đè. **Đ�
 5. **Ctrl+Z** hoàn tác (tối đa 30 bước), **Ctrl+Y** làm lại. **Lưu thành…** (Ctrl+S) MP3, M4A, FLAC, WAV, OGG, OPUS.
 
 **Hàng loạt…** chuyển cả thư mục sang một định dạng, có thể kèm chuẩn hóa âm lượng.
+
+- **Chuẩn hóa âm lượng theo nơi đăng:** bấm Chuẩn hóa âm lượng rồi chọn YouTube / Spotify / TikTok (−14 LUFS), Apple Music / Podcast (−16 LUFS) hoặc Phát thanh / truyền hình EBU R128 (−23 LUFS); đỉnh tối đa −1 dBTP. tAud đo hai lượt rồi chỉnh tuyến tính (không nén méo); dòng trạng thái báo trước / sau, VD "Trước: −19,2 LUFS · đỉnh −0,3 dBTP → Sau: −14,0 LUFS". Có đoạn chọn thì chỉ chuẩn hóa đoạn đó; app nhớ mức đã chọn. Hàng loạt (Pro): chọn định dạng và mức chuẩn hóa trong một hộp thoại.
+- **Tách bài… › Tách theo khoảng lặng…:** đặt ngưỡng im lặng (−60…−30 dB, mặc định −40), khoảng lặng tối thiểu (0,5–5 giây), bài ngắn nhất → TÌM ĐIỂM TÁCH. Điểm tách hiện thành vạch cam đánh số trên dạng sóng; bỏ tích một bài để gộp vào bài trước. Chọn định dạng, thư mục lưu (mặc định "<tên file> – các bài"), mẫu tên `{nn} - {name}` → XUẤT; kèm file .cue.
+- **Tách bài… › Tách theo file .cue…:** mở .cue của album (một file audio lớn) – đọc TRACK, INDEX 01, TITLE, PERFORMER, tách thẳng từ file gốc và gắn tên bài, ca sĩ, album.
+- **Làm sạch giọng nói (AI):** bỏ ồn nền (quạt, máy lạnh, ồn phòng) mà giữ giọng nói (RNNoise); lần đầu tải mô hình 0,3 MB (mã nguồn mở BSD). Dành cho giọng nói, không dùng cho nhạc.
 
 ## 5. tKar – Làm karaoke
 
@@ -139,6 +148,13 @@ Chỉnh sửa không phá ảnh gốc cho tới khi bạn bấm Lưu đè. **Đ�
 6. **Lưu lời** ra ASS (mở tiếp được bằng Aegisub), LRC nâng cao, hoặc lời thường.
 7. **Lưu project (Ctrl+S)** ra file `.tmkk` để làm tiếp sau. **Xuất hàng loạt…** dựng video cho mọi project `.tmkk` trong một
    thư mục (video nằm cạnh từng file project).
+
+**Công cụ lời & xuất:**
+
+- **Hai rãnh tiếng:** Kiểu chữ & nền › Hai rãnh tiếng (Beat + Có lời) – MP4 xuất ra có rãnh 1 Beat (mặc định), rãnh 2 bài gốc có lời, cùng tông và tốc độ; chọn rãnh tiếng trên VLC, TV, đầu karaoke để hát theo hoặc nghe mẫu. Tắt khi Giọng ca là Giữ nguyên. Dòng lệnh: `--kar-render bài.tmkk bài.mp4 --two-tracks`.
+- **Chép mốc điệp khúc** (Công cụ lời): canh từng chữ kỹ một lần cho điệp khúc, các lần lặp chỉ cần gõ Space đầu câu (hoặc mốc dòng từ LRC) – app chép nhịp từng chữ sang câu lặp, không lấn câu sau; câu lặp chưa có mốc nằm giữa hai câu đã canh được đặt vào khoảng trống. Ctrl+Z để hoàn tác.
+- **Chuẩn hóa lời tiếng Việt** (Công cụ lời): sửa lời dán từ web / PDF bị tách dấu, đặt dấu thanh kiểu mới (hoà → hòa, khoẻ → khỏe, thuỷ → thủy; quý, hoàng giữ nguyên), bỏ ký tự vô hình, khoảng trắng thừa; mốc giữ nguyên. Dòng lệnh `--kar-normalize vào.txt ra.txt`.
+- **Làm lại** (Ctrl+Y / Ctrl+Shift+Z) cạnh Hoàn tác.
 
 ## 6. tVid – Dựng video
 
@@ -185,6 +201,16 @@ Chỉnh sửa không phá ảnh gốc cho tới khi bạn bấm Lưu đè. **Đ�
     Đặt file video gốc cạnh file project nếu đường dẫn khác máy. Hiệu ứng màu, keyframe, mặt nạ không chuyển sang.
     CapCut bản mới mã hóa file project – khi đó xuất XML rồi nhập.
 
+- **Phụ đề song ngữ:** Phụ đề tự động › "Song ngữ (thêm dòng tiếng Anh)": whisper.cpp nhận dạng lời gốc rồi dịch sang tiếng Anh ngay trên máy (không gửi lên mạng) – dòng gốc ở trên, dòng tiếng Anh nhỏ hơn ở dưới, lâu gấp đôi. Mô hình turbo không dịch được – app dùng small / base hoặc hỏi tải. Lời đã là tiếng Anh thì chỉ một dòng. Bấm đúp phụ đề để sửa cả hai dòng; Công cụ video › Lưu phụ đề .srt ghi cả hai dòng.
+- **Công cụ video** (nút cờ lê hoặc chuột phải vào clip):
+  - **Chống rung clip:** làm bản chống rung của đoạn clip đang dùng (thêm 1 giây mỗi bên) bằng vidstab 2 bước (không có thì deshake), lưu ở thư mục dữ liệu › stab; Dừng để huỷ; **Bỏ chống rung** (hoặc Ctrl+Z) để về file gốc.
+  - **Bỏ khoảng lặng, tiếng đệm…:** ngưỡng (−35 dB), khoảng lặng dài từ (0,6 giây), chừa mỗi bên (0,15 giây); tích "Bỏ cả tiếng đệm" để whisper.cpp tìm và cắt "ờ, à, ừm, uh, um…" (sửa được danh sách). Clip tách thành các đoạn giữ lại; Ctrl+Z hoàn tác cả lần bỏ. Chữ / phụ đề phía sau không tự dời.
+  - **Ảnh tổng hợp khung hình…:** 3×3 / 4×4 / 5×5 khung hình cách đều có mốc thời gian, dòng đầu ghi tên, thời lượng, độ phân giải – PNG cạnh video. Cũng có ở menu chuột phải Explorer (Chuyển nhanh › Ảnh tổng hợp khung hình) và `--contact-sheet <video> [ảnh.png] [--grid 4x4]`.
+  - **Sửa bằng bản chữ…:** app nhận dạng giọng nói của clip ngay trên máy (whisper.cpp) rồi hiện lời thành từng thẻ chữ. Bấm vào từ để đánh dấu bỏ (gạch đỏ), bấm lần nữa để giữ; kéo chuột qua nhiều từ để đánh dấu cả đoạn; bấm đúp để nghe thử. Tích **Đánh dấu cả khoảng lặng dài hơn 1 giây** để bỏ luôn chỗ ngừng dài. Dòng dưới báo sẽ bỏ bao nhiêu đoạn, ngắn đi bao nhiêu giây → **Cắt**; Ctrl+Z một lần là về như cũ.
+  - Khi bỏ khoảng lặng, tiếng đệm hay sửa bằng bản chữ: chữ, phụ đề, lớp phủ và âm thanh đặt trên timeline phía sau tự dời lên theo; phụ đề nằm trọn trong phần bị cắt thì bị xóa. Nhạc nền giữ nguyên.
+  - Chống rung: video đến 10 phút được chống rung cả file (kéo dài clip thoải mái); video dài hơn chỉ làm đoạn đang dùng thêm 10 giây mỗi bên – kéo ra ngoài thì clip dừng ở mép (không có khung đen).
+  - **Gợi ý ảnh bìa (3 ảnh):** mỗi phần ba video một khung hình rõ, nhiều chi tiết nhất, lưu cạnh video.
+
 ## 7. Menu chuột phải, trợ lý AI & bản Pro
 
 ### Menu chuột phải Explorer (Windows)
@@ -198,9 +224,12 @@ mục (Windows 11: trong *Hiện thêm tuỳ chọn*). Ghi vào HKCU – không 
 | Dựng video (tVid) · Làm karaoke (tKar) · Sửa audio (tAud) · Xem & sửa ảnh (tPix) | mở file thẳng vào chế độ đó |
 | Chuyển nhanh ▸ | sang MP3, WAV, MP4 (H.264), GIF (10 giây đầu), JPG, PNG – cửa sổ nhỏ có tiến độ, file mới nằm cạnh file gốc (không ghi đè: thêm " (1)") |
 | Thông tin media… | dung lượng, thời lượng, độ phân giải, có âm thanh không |
+| Chuyển nhanh › Ảnh tổng hợp khung hình (video) | lưới 4×4 khung hình có mốc thời gian – PNG cạnh video |
+| Xóa dữ liệu riêng tư (GPS, EXIF) | ghi bản sạch cạnh file gốc, bỏ vị trí GPS, ngày giờ, đời máy, tác giả; ảnh JPEG / PNG không nén lại (điểm ảnh giữ nguyên, giữ hướng xoay), video / audio chép nguyên luồng; báo những gì đã xóa |
 
 Tắt từng lệnh bằng ô tích bên dưới. **Một cửa sổ:** tMediaKit đang mở thì file mở từ menu chuột phải, nhấp đúp hay app tKit khác được
 chuyển sang cửa sổ đó (không mở thêm cửa sổ); chọn nhiều file cùng lúc được mở một lần (VD video + nhạc → vào cùng project tVid).
+tMediaKit chỉ mở một cửa sổ. File mở từ menu chuột phải / Mở bằng khi app đang chạy được chuyển sang cửa sổ đang mở. Nếu chế độ nhận file đang chạy việc (xuất, tải, nhận dạng…) hoặc có thay đổi chưa lưu, app hỏi: **Dừng & làm việc mới** · **Để sau (giữ việc đang làm)** – file tự mở khi việc xong hoặc khi bạn đã lưu · **Hủy**. Thêm clip vào tVid không hỏi. Không có tùy chọn mở cửa sổ thứ hai vì hai cửa sổ không dùng chung được một thư mục dữ liệu.
 
 ### Trợ lý AI (MCP)
 
@@ -212,12 +241,25 @@ và **Gỡ**; phía dưới có cách tự sửa tay từng bước và câu h�
 - Hỏi bằng lời và nêu rõ đường dẫn: *"Làm video karaoke từ D:\Karaoke\bai.mp3 và lời bai.lrc"*, *"Cắt giây 30–60 của song.mp3
   thành MP3 mới"*, *"Đổi ảnh IMG_0001.HEIC sang JPG rộng tối đa 1920 px"*, *"Nhập project Premiere phim.xml rồi xuất MP4"*.
 - Công cụ: thông tin media, nhận chế độ, liệt kê file media trong thư mục, đọc lời karaoke, đổi lời sang ASS / LRC, tạo project
-  karaoke, dựng video karaoke / xuất beat, nhập & dựng project tVid, chuyển / cắt media, tình trạng công cụ, tải ffmpeg.
+  karaoke, dựng video karaoke / xuất beat, nhập & dựng project tVid, chuyển / cắt media, tình trạng công cụ, tải ffmpeg, xóa dữ liệu riêng tư (GPS, EXIF) của ảnh / video.
 - **An toàn:** chỉ tạo file mới – không ghi đè file có sẵn (trừ khi bạn đồng ý), không xoá gì. Thêm `--mcp-roots "D:\Media"` vào
   args (hoặc `tMediaKit-cli --mcp-install all --mcp-roots "D:\Media"`) để giới hạn thư mục được đọc / ghi – cả file media
   nằm trong project cũng phải ở trong giới hạn, liên kết tượng trưng trỏ ra ngoài bị chặn. Giới hạn được giữ khi bấm Thêm / sửa
   trong Cài đặt hoặc Di chuyển… thư mục cài. Mỗi lần gọi ghi vào `mcp-log.csv` (nút **Mở nhật ký MCP**). Tên file, thời lượng, lời bài
   hát trả cho trợ lý AI được gửi tới nhà cung cấp AI đó; video, nhạc, ảnh không được gửi đi.
+
+### Extension trình duyệt tKit tinsoftware
+
+Extension **tKit tinsoftware** (Chrome, Edge, Brave, Cốc Cốc, Firefox) dùng chung cho mọi app tKit. **Cài đặt › Ứng dụng liên kết ›
+Trình duyệt – extension tKit tinsoftware › KẾT NỐI TRÌNH DUYỆT** đăng ký tMediaKit với các trình duyệt có trên máy (chỉ cho người
+dùng hiện tại, không cần quyền quản trị; **Gỡ kết nối** để bỏ). Cài extension rồi bấm **Làm mới** trong extension.
+
+- **Chuột phải** lên đường dẫn tệp đang chọn trên trang (`C:\Nhạc\bai.mp3`, `\\máy\chia sẻ\clip.mp4`), lên link `file:///…` hoặc trên
+  trang đang mở một tệp `file:///…` › **Mở trong tMediaKit**: app mở tệp vào đúng chế độ (video → tVid, nhạc → tAud, lời karaoke → tKar,
+  ảnh → tPix); tMediaKit đang mở thì tệp mở trong cửa sổ đó. Tệp không có / không phải media → extension báo lỗi, không mở app.
+- **Popup** của extension: mở thẳng **tVid · tKar · tAud · tPix**, nút **Mở tMediaKit**, dòng *Mở gần đây* (tệp mở gần nhất).
+- Extension chỉ nhờ tMediaKit **mở** tệp – không tải tệp lên, không sửa / xoá tệp, không mở cổng mạng, không đọc lịch sử duyệt web.
+  Mọi chỉnh sửa, xuất làm trong cửa sổ tMediaKit như thường.
 
 ### Bản Pro
 
@@ -243,21 +285,31 @@ tMediaKit-cli --vid-import <project.xml|fcpxml|otio|edl|draft_content.json> <bà
 tMediaKit-cli --vid-render <project> <kết quả.mp4|gif|mp3>   # dựng project tVid / project nhập được
 tMediaKit-cli --vid-args <project.tmkv|edl> <mp4>   # in lệnh ffmpeg xuất project
 tMediaKit-cli --capabilities                         # khả năng nhận khi app tKit khác gọi (JSON)
-tMediaKit-cli --find-app <tfa|tnk|tva|tck|tmk>       # tìm app tKit khác trên máy (mã 1 = chưa có)
+tMediaKit-cli --find-app <tfa|tnk|tva|tck|tdk|tcc|tmk>       # tìm app tKit khác trên máy (mã 1 = chưa có)
 tMediaKit-cli --mcp [--mcp-roots "<thư mục;…>"]      # máy chủ MCP cho trợ lý AI (trợ lý AI tự chạy)
 tMediaKit-cli --mcp-clients                          # trợ lý AI trên máy + đã thêm tmediakit chưa
 tMediaKit-cli --mcp-install <tên|all> [--mcp-roots …] # thêm tmediakit vào cấu hình trợ lý AI
 tMediaKit-cli --mcp-uninstall <tên|all>              # gỡ khỏi cấu hình trợ lý AI
 tMediaKit-cli --mcp-config                           # in đoạn cấu hình mcpServers
 tMediaKit-cli --explorer-menu on|off [--off 06quick,07info]   # menu chuột phải Explorer (Windows)
+tMediaKit-cli --kar-render <bài.tmkk> <kết quả.mp4> --two-tracks   # MP4 hai rãnh tiếng (Beat + Có lời)
+tMediaKit-cli --kar-normalize <vào.txt> <ra.txt>    # chuẩn hóa lời tiếng Việt
+tMediaKit-cli --contact-sheet <video> [ảnh.png] [--grid 4x4]   # ảnh tổng hợp khung hình
+tMediaKit-cli --data-dir                            # thư mục dữ liệu đang dùng + kiểu (env / portable / standard / legacy)
+tMediaKit-cli --privacy-scan <file>                 # tìm vị trí GPS, ngày giờ, đời máy… trong file
+tMediaKit-cli --privacy-clean <file> [kết quả]      # ghi bản sạch (mặc định "<tên> (sạch).<đuôi>")
+tMediaKit-cli --browser-status                       # trình duyệt nào đã kết nối extension tKit tinsoftware
+tMediaKit-cli --browser-install [chrome,edge,brave,firefox…]   # kết nối (không ghi = mọi trình duyệt có trên máy)
+tMediaKit-cli --browser-uninstall [ds]               # gỡ kết nối
 ```
 
 ## 9. Câu hỏi thường gặp
 
-- **Khử giọng chưa sạch?** Bản này trừ kênh giữa của bản thu stereo – giọng hát thu lệch kênh hoặc có hiệu ứng vang vẫn còn
-  một phần. Tách giọng bằng AI sẽ có ở bản sau.
+- **Khử giọng chưa sạch?** Khử giọng (lọc) trừ kênh giữa của bản thu stereo – giọng hát thu lệch kênh hoặc có hiệu ứng vang
+  vẫn còn một phần. Dùng **Tách giọng AI** (Demucs, bản Pro) để có beat sạch hơn nhiều.
 - **Tự canh lời lệch vài chữ?** Nghe lại, chọn câu lệch rồi dùng *Canh bằng phím Space* từ câu đó; hoặc Sớm hơn / Muộn hơn.
 - **Xuất video báo lỗi?** Đọc dòng lỗi ở hộp thoại; thường do file nguồn đã bị chuyển / xóa. Gửi dòng lỗi cho tinsoftware nếu cần.
-- **Dữ liệu ở đâu?** Windows: `%APPDATA%\tMediaKit\` (công cụ tải về ở `tools\`, mô hình nhận dạng ở `models\`).
+- **Dữ liệu ở đâu?** Thư mục `data` cạnh exe (nếu ghi được), không thì `%APPDATA%\tinsoftware\tMediaKit\` (Linux
+  `~/.config/tinsoftware/tMediaKit/`); máy dùng bản cũ giữ `%LOCALAPPDATA%\tMediaKit\`. Lệnh `tMediaKit-cli --data-dir` in đúng thư mục. Xem chính xác ở Giới thiệu › Dữ liệu lưu tại (công cụ tải về ở `tools\`, mô hình nhận dạng ở `models\`).
 
 Chỉ dùng video, nhạc, lời bài hát và hình ảnh bạn sở hữu hoặc được phép sử dụng.
